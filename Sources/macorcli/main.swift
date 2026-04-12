@@ -1,0 +1,3 @@
+import MacOCRLib
+
+Macocr.main()
