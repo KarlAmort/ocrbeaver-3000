@@ -1,0 +1,31 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  package:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - name: Xcode
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | sort -V | tail -1)
+          test -n "$xcode"
+          sudo xcode-select --switch "$xcode"
+          xcodebuild -version
+      - run: swift test
+
+  playground:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - name: Xcode
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | sort -V | tail -1)
+          test -n "$xcode"
+          sudo xcode-select --switch "$xcode"
+          xcodebuild -version
+      - run: xcodebuild -scheme ocrbeaver-3000 -destination 'generic/platform=iOS' build
+        working-directory: ocrbeaver.swiftpm
